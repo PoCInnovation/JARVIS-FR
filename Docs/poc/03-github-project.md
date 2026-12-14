@@ -35,16 +35,25 @@ La **brique** (core, node, client…) et la **priorité** passent par des champs
 
 Pour chaque sprint : un titre, une **date d'échéance** (fin de semaine), et une **description** qui reprend le contenu de `.github/milestone_template.md` en remplissant *Objective*. La checklist *Overall* doit être cochée **avant** de démarrer le sprint, la checklist *Final Report* **avant** de démarrer le suivant.
 
-| Milestone | Objective (à coller dans le modèle) |
-|---|---|
-| **Sprint 1 : Fondations** | Workspace Rust (protocole, core, node, client) et CI. `jarvis-core` démarre dans Docker sur `:7700`. Boucle de réflexion v0 en mode texte. Harness v0 et schéma de journal. Cartographie des gestes v0. |
-| **Sprint 2 : Boucle bout en bout (texte)** | Une commande texte déclenche une action réelle via un port, et le journal est complet. Passerelle API. Jeu d'évaluation et baseline. Gestes mesurés dans nos conditions. Décisions D-002 à D-008 tranchées. |
-| **Sprint 3 : Perception branchée** | Voix FR et au moins 3 gestes reçus par le core. Le client affiche le passif et l'actif. Plan B souris opérationnel. |
-| **Sprint 4 : Layers et UI générative** | UI générée en streaming dans le layer actif, promotion et rétrogradation, confirmation et annulation. SC-1 et SC-3 passent. |
-| **Sprint 5 : Intelligence et performance** | Reflector v0 avec barrière held-out, Heartbeat v0 en lecture seule, latence mesurée. SC-2 passe. Test comparatif avec clavier et souris réalisé. |
-| **Sprint 6 : Démo POC** | SC-1 à SC-4 passent de façon répétable. Vidéo, rapport de mesures, release. |
+Les sprints durent **2 semaines**, et deux sprints forment une **phase** d'environ un mois (voir [plan §4](02-plan-poc.md#4-calendrier--6-mois-6-phases-12-sprints-de-2-semaines)). L'*Objective* de chaque milestone reprend le critère de sortie de sa phase, plus ce qui est propre au sprint.
 
-> Créer les milestones des Sprints 1 et 2 maintenant suffit. Les suivants se créent au fil de l'eau.
+| Milestone (titre exact) | Dates | Date d'échéance |
+|---|---|---|
+| **Sprint 1 : Fondations** | 14/12/2026 → 03/01/2027 (3 semaines, fêtes) | 03/01/2027 |
+| **Sprint 2 : Fondations** | 04/01 → 17/01 | 17/01/2027 |
+| **Sprint 3 : Boucle texte** | 18/01 → 31/01 | 31/01/2027 |
+| **Sprint 4 : Boucle texte** | 01/02 → 14/02 | 14/02/2027 |
+| **Sprint 5 : Perception** | 15/02 → 28/02 | 28/02/2027 |
+| **Sprint 6 : Perception** (go/no-go P1) | 01/03 → 14/03 | 14/03/2027 |
+| **Sprint 7 : Layers et UI générative** | 15/03 → 28/03 | 28/03/2027 |
+| **Sprint 8 : Layers et UI générative** | 29/03 → 11/04 | 11/04/2027 |
+| **Sprint 9 : Intelligence et perf** | 12/04 → 25/04 | 25/04/2027 |
+| **Sprint 10 : Intelligence et perf** | 26/04 → 09/05 | 09/05/2027 |
+| **Sprint 11 : Stabilisation** | 10/05 → 23/05 | 23/05/2027 |
+| **Sprint 12 : Stabilisation** | 24/05 → 06/06 | 06/06/2027 |
+| **Démo POC** | 07/06 → 13/06 | 13/06/2027 |
+
+> Crée tout de suite les 13 milestones avec leur titre et leur date d'échéance : ça donne la vue d'ensemble sur 6 mois. La description (*Objective* et checklist) se remplit pendant la planification de chaque sprint.
 
 ## 4. Le Project (organisation PoCInnovation → Projects → New project)
 
@@ -57,7 +66,7 @@ Pour chaque sprint : un titre, une **date d'échéance** (fin de semaine), et un
    |---|---|---|
    | Priorité | Single select | P0, P1, P2 |
    | Brique | Single select | Protocole, Core, Node, Client, Infra, Harness, Voix, Gestes, Équipe |
-   | Taille | Single select | S (une demi-journée au plus), M (1 à 2 jours), L (3 jours ou plus : à découper) |
+   | Taille | Single select | S (une demi-journée de travail), M (une journée de travail), L (deux journées, soit tout le sprint d'une personne). Au-delà, on découpe. |
    | Feature | Text | F-xx, C-xxx ou Q-xxx concerné |
 
    Le sprint, c'est le **champ natif Milestone**. Inutile de créer un champ « Sprint ».
@@ -92,27 +101,38 @@ Pour chaque sprint : un titre, une **date d'échéance** (fin de semaine), et un
 
 ## 6. Backlog à créer
 
-### Sprint 1 : Fondations
+Capacité : environ **2 jours de travail par personne et par sprint** (environ 1 au Sprint 1, à cause des fêtes). Tailles : S = une demi-journée, M = une journée, L = deux journées. **Cette répartition est une proposition**, à ajuster en planification de sprint.
+
+### Sprint 1 : Fondations (14/12/2026 → 03/01/2027, fêtes)
 
 | Titre (après `[Feature]: `) | Assignee | Labels | Prio | Brique | Taille | Critères d'acceptation |
 |---|---|---|---|---|---|---|
 | Workspace Cargo : jarvis-protocol, jarvis-core, jarvis-node, jarvis-client | Chedli | feature | P0 | Protocole | S | 4 crates squelettes ; `cargo build` et `cargo test` passent ; README développeur |
-| jarvis-protocol v0 : domaines Session, Agent, Capability | Chedli | feature | P0 | Protocole | M | Types sérialisables, testés et documentés ; partagés avec toute l'équipe |
 | D-002 : protocole et transport de jarvis-protocol | Lucas, Chedli | decision | P0 | Protocole | S | Contrat indépendant du transport ; choix du transport du POC justifié (QUIC ou plus simple) ; fiche dans `05-decisions/` ; Q-011 mise à jour |
-| Boucle de réflexion v0 (texte) avec pipeline gardé pre/execute/post | Chedli | feature | P0 | Core | L | Démo en ligne de commande ; un échec d'outil simulé est détecté et corrigé ; chaque étape émet un événement |
 | CI : build, test, clippy, fmt | Lucas | chore | P0 | Infra | S | Workflow sur chaque PR ; check exigé par la protection de `main` |
-| jarvis-core sous Docker, port unique :7700 | Lucas | feature | P0 | Infra | M | `docker compose up` fonctionne ; procédure Windows documentée ; testé sur 2 postes |
-| Spike : jarvis-node natif sous Windows (micro, webcam, connexion au core) | Lucas | spike | P0 | Node | M | Capture native qui fonctionne ; connexion sortante au core ; note de spike |
-| Harness en 8 composants v0 (C-001) | Édouard | feature | P0 | Harness | M | Un fichier par composant ; numéro de version ; chargé par le core (avec Chedli) |
 | D-003 : schéma du journal append-only | Édouard (avec Lucas et Chedli) | decision | P0 | Harness | S | Fiche de décision ; exemple de journal complet pour SC-1 |
-| D-004 : politique d'auto-amélioration | Édouard | decision, research | P1 | Harness | M | Ce qui est modifiable automatiquement et ce qui exige une revue humaine (guardrails) ; règle de la barrière held-out ; appui sur C-001, S-002, S-006 |
+| Harness en 8 composants v0 (C-001) | Édouard | feature | P0 | Harness | M | Un fichier par composant ; numéro de version ; chargé par le core (avec Chedli) |
 | Prompt RLEM pour Q-012 (gestes) | Triomphe | research | P0 | Gestes | S | Prompt dans `01-prompts/` suivant le modèle ; Q-012 passée « En cours » |
 | Taxonomie des gestes par complexité | Triomphe | research | P0 | Gestes | M | Tous les gestes candidats classés selon les axes du plan (§5) |
+
+### Sprint 2 : Fondations (04/01 → 17/01/2027)
+
+| Titre (après `[Feature]: `) | Assignee | Labels | Prio | Brique | Taille | Critères d'acceptation |
+|---|---|---|---|---|---|---|
+| jarvis-protocol v0 : domaines Session, Agent, Capability | Chedli | feature | P0 | Protocole | M | Types sérialisables, testés et documentés ; partagés avec toute l'équipe |
+| Boucle de réflexion v0 (texte) avec pipeline gardé pre/execute/post | Chedli | feature | P0 | Core | L | Démo en ligne de commande ; un échec d'outil simulé est détecté et corrigé ; chaque étape émet un événement |
+| jarvis-core sous Docker, port unique :7700 | Lucas | feature | P0 | Infra | M | `docker compose up` fonctionne ; procédure Windows documentée ; testé sur 2 postes |
+| Spike : jarvis-node natif sous Windows (micro, webcam, connexion au core) | Lucas | spike | P0 | Node | M | Capture native qui fonctionne ; connexion sortante au core ; note de spike |
+| D-004 : politique d'auto-amélioration | Édouard | decision, research | P1 | Harness | M | Ce qui est modifiable automatiquement et ce qui exige une revue humaine (guardrails) ; règle de la barrière held-out ; appui sur C-001, S-002, S-006 |
 | État de l'art : modèles et précision par type de geste | Triomphe | research | P0 | Gestes | L | Matrice type × modèle ; une fiche S-0xx par source ; aucun chiffre sans source ni conditions de mesure |
 | C-00x v0 : gestes recommandés et correspondance actions et layers | Triomphe | research | P0 | Gestes | S | 3 à 8 gestes justifiés ; tableau action × layer × geste × voix |
 | Point d'avancement : architecture finale, faisabilité des gestes, responsables voix et client, date de démo | Pierre | question | P0 | Équipe | S | Décisions consignées ; responsables désignés ; SC-1 à SC-4 validés |
 
-### Sprint 2 : Boucle bout en bout (texte)
+> **Chedli et Triomphe sont chargés au Sprint 2** : environ 3 jours prévus pour 2 disponibles. Si ça déborde, la fin de la boucle de réflexion et C-00x v0 glissent au Sprint 3. Le point d'avancement de Pierre se tient en fin de Sprint 2 : c'est la revue de la phase 1.
+
+### Phase 2 : Sprints 3 et 4 (18/01 → 14/02/2027)
+
+À répartir entre les Sprints 3 et 4 pendant la planification. Ça fait environ 4 jours par personne sur la phase.
 
 | Titre (après `[Feature]: `) | Assignee | Labels | Prio | Brique | Taille | Critères d'acceptation |
 |---|---|---|---|---|---|---|
@@ -128,7 +148,7 @@ Pour chaque sprint : un titre, une **date d'échéance** (fin de semaine), et un
 | Spike client : GPUI ou webview pour l'UI générative en layers, et D-006 | *à attribuer* | spike, decision | P0 | Client | L | Même prototype dans les deux technologies (zone passive, zone active, un composant généré par le modèle) ; mesures comparées (affichage, latence, mémoire, effort de développement) ; D-006 rédigée |
 | Spike STT/TTS en français sur nos enregistrements, et D-007 | *à attribuer* | spike, decision | P1 | Voix | M | Taux d'erreur par mot et latence au premier mot pour chaque candidat ; D-007 rédigée |
 
-> Les Sprints 3 à 6 se découpent en issues pendant la planification de chaque sprint, à partir de la [feuille de route par personne](02-plan-poc.md#5-feuille-de-route-par-personne).
+> Les phases 3 à 6 se découpent en issues pendant la planification de chaque sprint, à partir de la [feuille de route par personne](02-plan-poc.md#5-feuille-de-route-par-personne).
 
 ## 7. Conventions de contribution (rappel de CONTRIBUTING)
 

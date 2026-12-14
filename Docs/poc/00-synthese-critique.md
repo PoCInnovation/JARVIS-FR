@@ -86,7 +86,7 @@ C'est une **hypothèse à tester**, pas une promesse. Chaque idée ci-dessous es
 
 ## 3. Ce qui manquait à tout le monde : mesurer la thèse
 
-Aucun document ne prévoit de vérifier que l'interface est **réellement plus facile**. Proposition, pour le Sprint 5 : **un test comparatif**.
+Aucun document ne prévoit de vérifier que l'interface est **réellement plus facile**. Proposition, pour la phase 5 (avril-mai 2027) : **un test comparatif**.
 
 - **Qui** : des personnes novices, extérieures à l'équipe.
 - **Quoi** : les mêmes tâches (SC-1 à SC-3), faites une fois avec Jarvis et une fois au clavier et à la souris.
@@ -98,11 +98,11 @@ Ce test confirme ou réfute le « même par sa grand-mère ». Dans les deux cas
 
 | Changement | Où |
 |---|---|
-| D-001 rouverte pour le client : spike GPUI contre webview au Sprint 2 (D-006) | Plan §3, issue du Sprint 2 |
+| D-001 rouverte pour le client : spike GPUI contre webview en phase 2 (D-006) | Plan §3, issue de la phase 2 |
 | D-002 : un contrat indépendant du transport | Plan §3 |
 | 3 gestes intégrés en P0 (valider, annuler, promouvoir ou renvoyer) | Fonctionnalités §3 |
 | Heartbeat : Thinker local, ou coût mesuré avant adoption | Fonctionnalités §3, plan (Édouard) |
 | Songe/LoRA reporté | Fonctionnalités §3 |
-| Test comparatif avec clavier et souris au Sprint 5 | Fonctionnalités §4, plan (Triomphe et Pierre) |
+| Test comparatif avec clavier et souris en phase 5 | Fonctionnalités §4, plan (Triomphe et Pierre) |
 | Cibles chiffrées fixées après la baseline | Fonctionnalités §4 |
 | Séparer « POC » et « vision long terme » dans le document d'architecture | À proposer à Lucas et Chedli |

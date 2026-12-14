@@ -78,7 +78,7 @@ Les cibles chiffrées sans source de ce document (> 95 %, < 2 %, > 90 %) ne sont
 | Faux positifs par minute | Activations non voulues en usage normal | Le plus bas possible (Midas touch) |
 | Précision dans nos conditions | Mesurée sur nos webcams, avec plusieurs éclairages, distances et mains | À comparer à la précision publiée |
 
-**Mesurer la thèse elle-même** (ajout proposé, Sprint 5) : des personnes novices réalisent les mêmes tâches (SC-1 à SC-3) avec Jarvis, puis au clavier et à la souris. On compare le temps, les erreurs et un questionnaire d'utilisabilité standard (SUS). C'est ce test qui confirme ou réfute le « utilisable même par sa grand-mère ».
+**Mesurer la thèse elle-même** (ajout proposé, phase 5) : des personnes novices réalisent les mêmes tâches (SC-1 à SC-3) avec Jarvis, puis au clavier et à la souris. On compare le temps, les erreurs et un questionnaire d'utilisabilité standard (SUS). C'est ce test qui confirme ou réfute le « utilisable même par sa grand-mère ».
 
 ## 5. Scénarios de démo (définition de « fini »)
 
