@@ -9,7 +9,7 @@
 
 Rôles issus du CR, et premières tâches issues du second point d'équipe.
 
-| Personne | Pôle (CR) | Sprint 1 (14/12/2026 → 03/01/2027) |
+| Personne | Pôle (CR) | Semaine 1 (14 → 20/12/2026) |
 |---|---|---|
 | **Pierre** | Coordination et produit (hors équipe de 4) | Arbitrages ; consolidation de la vision hybride OS / UI générative |
 | **Lucas** | Architecture et Core | Première boucle de réflexion et Docker, en binôme avec Chedli |
@@ -78,30 +78,36 @@ Chaque décision suit le circuit de [`Docs/ideation`](../ideation/README.md) : q
 | D-008 | Modèle frontière et passerelle API (F-18) | Passerelle neutre, pour que le fournisseur reste interchangeable | Lucas & Chedli | 2 |
 | D-009 | Couche de décision System One (F-09, [S-009](../ideation/03-sources/S-009-modeles-system-one.md)) | On retient le patron (cascade calibrée) avec des modèles ouverts exécutés en local. Spike sur les intentions de notre jeu d'évaluation : (a) encodeur français (CamemBERTv2 ou ModernCamemBERT) affiné avec SetFit, (b) petit modèle de décision ouvert (Intern-Decision 0,8B ou 2B) servi par llama.cpp sur `/v1/systemone`, (c) modèle frontière seul, comme référence. Critères : latence sur nos machines, précision, calibration, mémoire, tenue en français. | Chedli & Édouard | 2 |
 
-## 4. Calendrier : 6 mois, 6 phases, 12 sprints de 2 semaines
+## 4. Calendrier : 6 mois, 6 phases, 26 semaines
 
-**Horizon** : du 14/12/2026 à mi-juin 2027.
+**Horizon** : du 14/12/2026 au 13/06/2027.
 
-**Capacité** : environ **un jour par semaine et par personne**, soit **environ 2 jours de travail par personne et par sprint**. Sur 6 mois, ça fait un peu plus de 100 jours-personne bruts (4 personnes × 26 semaines), avant les congés et les examens. C'est peu : le périmètre P0 est calibré pour ça, et les P1 sont des bonus.
+**Capacité** : environ **un jour par semaine et par personne**. Sur 6 mois, ça fait un peu plus de 100 jours-personne bruts (4 personnes × 26 semaines), avant les congés et les examens. C'est peu : le périmètre P0 est calibré pour ça, et les P1 sont des bonus.
 
-**Pourquoi 2 semaines par sprint** (chez PoC Innovation, un sprint = un milestone, voir [getting-started](../../.github/getting-started.md)) :
+**Rythme : une semaine = un sprint = un milestone** (règle PoC Innovation, voir [getting-started](../../.github/getting-started.md)). Chaque personne a **une ou deux tâches par semaine**, soit environ une journée de travail. Pour que le rituel reste plus léger que le travail :
 
-- **Sprint d'une semaine** : un seul jour de travail par personne. Le rituel de chaque milestone (checklist, issues, release) pèse trop par rapport au travail réellement fait.
-- **Sprint de 4 semaines** : seulement 6 points de contrôle en 6 mois. Un blocage peut coûter un mois entier.
-- **Sprint de 2 semaines** : 2 jours de travail par personne et 12 points de contrôle. C'est l'équilibre retenu.
+- **En début de semaine** (15 minutes) : chacun crée ses issues de la semaine à partir du modèle, et Pierre valide.
+- **En fin de semaine** : on ferme ce qui est fini. Ce qui ne l'est pas passe à la semaine suivante : on change simplement son milestone.
+- **Une release seulement si `main` a changé** dans la semaine.
+- **En fin de phase**, toutes les 4 ou 5 semaines : point d'avancement avec Pierre.
 
-Les 6 grandes étapes du plan deviennent des **phases d'environ un mois, de 2 sprints chacune**. Le Sprint 1 dure 3 semaines parce qu'il couvre les fêtes : compter environ un jour de travail chacun.
+Les 6 grandes étapes du plan deviennent des **phases d'environ un mois**. Les semaines 2 et 3 tombent pendant les fêtes : charge réduite.
 
-| Phase | Sprints | Dates | Critère de sortie |
+| Phase | Semaines | Dates | Critère de sortie |
 |---|---|---|---|
-| **1. Fondations** | 1 et 2 | 14/12/2026 → 17/01/2027 | Workspace Rust (protocole, core, node, client) et CI. `jarvis-core` démarre dans Docker. Boucle de réflexion v0 en mode texte. Harness v0 et schéma de journal. Cartographie des gestes v0. |
-| **2. Boucle bout en bout (texte)** | 3 et 4 | 18/01 → 14/02 | Une commande texte déclenche une action réelle via un port, et le journal est complet. Passerelle API. Jeu d'évaluation et baseline. Gestes mesurés dans nos conditions. Décisions D-002 à D-009 tranchées. |
-| **3. Perception branchée** | 5 et 6 | 15/02 → 14/03 | Voix FR et au moins 3 gestes reçus par le core. Les décisions courantes passent par System One. Le client affiche le passif et l'actif. Plan B souris opérationnel. **Point go/no-go sur les P1.** |
+| **1. Fondations** | 1 à 5 | 14/12/2026 → 17/01/2027 | Workspace Rust (protocole, core, node, client) et CI. `jarvis-core` démarre dans Docker. Boucle de réflexion v0 en mode texte. Harness v0 et schéma de journal. Cartographie des gestes v0. |
+| **2. Boucle bout en bout (texte)** | 6 à 9 | 18/01 → 14/02 | Une commande texte déclenche une action réelle via un port, et le journal est complet. Passerelle API. Jeu d'évaluation et baseline. Gestes mesurés dans nos conditions. Décisions D-002 à D-009 tranchées. |
+| **3. Perception branchée** | 10 à 13 | 15/02 → 14/03 | Voix FR et au moins 3 gestes reçus par le core. Les décisions courantes passent par System One. Le client affiche le passif et l'actif. Plan B souris opérationnel. **Point go/no-go sur les P1.** |
+| **4. Layers et UI générative** | 14 à 17 | 15/03 → 11/04 | UI générée en streaming dans le layer actif ; promotion et rétrogradation ; confirmation et annulation. **SC-1 et SC-3 passent.** |
+| **5. Intelligence et performance** | 18 à 21 | 12/04 → 09/05 | Reflector v0 avec barrière held-out ; Heartbeat v0 si retenu au go/no-go ; latence mesurée. **SC-2 passe.** **Test comparatif avec clavier et souris réalisé.** |
+| **6. Stabilisation et démo** | 22 à 25, puis 26 (démo) | 10/05 → 13/06 | SC-1 à SC-4 passent de façon répétable ; vidéo, rapport de mesures, release finale. |
+
+**Point go/no-go sur les P1.** |
 | **4. Layers et UI générative** | 7 et 8 | 15/03 → 11/04 | UI générée en streaming dans le layer actif ; promotion et rétrogradation ; confirmation et annulation. **SC-1 et SC-3 passent.** |
 | **5. Intelligence et performance** | 9 et 10 | 12/04 → 09/05 | Reflector v0 avec barrière held-out ; Heartbeat v0 si retenu au go/no-go ; latence mesurée. **SC-2 passe.** **Test comparatif avec clavier et souris réalisé.** |
 | **6. Stabilisation et démo** | 11, 12, puis une semaine de démo | 10/05 → 13/06 | SC-1 à SC-4 passent de façon répétable ; vidéo, rapport de mesures, release finale. |
 
-**Point go/no-go (fin de phase 3, mi-mars)** : on compare la vitesse réelle de l'équipe au plan. Selon le résultat, on garde ou on coupe les P1, dans cet ordre : F-08 (Heartbeat), puis F-33 (déixis), puis F-17 (sentinelles), puis la démo SC-4 en live (remplacée par une démo sur journal enregistré). On ne coupe aucun P0.
+**Point go/no-go (fin de phase 3, semaine 13, mi-mars)** : on compare la vitesse réelle de l'équipe au plan. Selon le résultat, on garde ou on coupe les P1, dans cet ordre : F-08 (Heartbeat), puis F-33 (déixis), puis F-17 (sentinelles), puis la démo SC-4 en live (remplacée par une démo sur journal enregistré). On ne coupe aucun P0.
 
 ### Tirer parti des abonnements Claude
 
@@ -115,7 +121,7 @@ Avec un jour par semaine, le premier coût est **la reprise de contexte** d'une 
 
 ## 5. Feuille de route par personne
 
-Une **phase dure environ un mois** : 2 sprints, soit environ 4 jours de travail par personne (environ 3 pour la phase 1, à cause des fêtes).
+Une **phase dure environ un mois** : 4 semaines, soit environ 4 jours de travail par personne (environ 3 pour la phase 1, qui compte 5 semaines dont 2 de fêtes).
 
 ### Chedli : `jarvis-core` (protocole, boucle, pipeline gardé)
 
