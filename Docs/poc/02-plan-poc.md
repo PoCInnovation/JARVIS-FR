@@ -32,20 +32,23 @@ C'est la version **une seule machine** de [`architecture-core-ports.md`](../idea
 ```mermaid
 flowchart LR
   subgraph POSTE["Poste utilisateur (natif)"]
-    NODE["jarvis-node : micro, webcam, STT/TTS, gestes, souris plan B"]
+    NODE["jarvis-node : micro, webcam, STT/TTS, fin de tour, gestes, souris plan B"]
     CLIENT["jarvis-client (GPUI ou webview, D-006) : layer passif / layer actif"]
   end
   subgraph DOCKER["Docker : port unique :7700 (transport D-002)"]
     CORE["jarvis-core : boucle agent + réflexion, pipeline gardé pre/execute/post"]
     JOURNAL[("Journal append-only")]
     HARNESS["Harness 8 composants (versionné)"]
+    S1["System One : décisions rapides, modèles ouverts locaux (D-009)"]
   end
   API["Modèle frontière (API)"]
   REF["Experience Reflector (hors ligne)"]
   NODE -- "transcriptions, gestes, plan B" --> CORE
   CORE -- "UI générée en streaming + état des layers" --> CLIENT
   CLIENT -- "interactions" --> CORE
-  CORE <--> API
+  CORE <--> S1
+  CORE -- "si confiance basse" --> API
+  API --> CORE
   CORE --> JOURNAL --> REF
   REF -- "harness v+1 si validation held-out OK" --> HARNESS
   HARNESS --> CORE
@@ -57,7 +60,8 @@ Points structurants :
 2. **Capture et rendu en natif, core en Docker** : c'est déjà le choix de l'architecture. Sous Windows, ça évite le passthrough webcam et micro vers un conteneur Linux. Un spike en phase 1 doit le confirmer.
 3. **Seuls des événements légers remontent** (sentinelles locales). Le node envoie des gestes et des transcriptions, pas des images.
 4. **Les annulations et les refus de confirmation sont des signaux d'apprentissage.** Ils sont écrits dans le journal et alimentent le Reflector. C'est la vérité terrain implicite d'une interface sans clavier.
-5. **Le core, le node et le protocole sont en Rust** ([D-001](../ideation/05-decisions/D-001-stack-rust-gpui.md)). La technologie du client est rouverte (D-006, voir la [synthèse critique](00-synthese-critique.md)). Un modèle de gestes ou de STT disponible seulement en Python est soit exporté (ONNX, exécuté depuis Rust), soit encapsulé dans un worker supervisé derrière le protocole.
+5. **Les décisions courantes passent en cascade.** System One répond d'abord, en une passe. Le modèle frontière n'est appelé que si la confiance est sous un seuil, calibré sur notre jeu d'évaluation. C'est ce même seuil qui déclenche la réflexion conditionnelle. Les modèles sont ouverts et tournent en local ([S-009](../ideation/03-sources/S-009-modeles-system-one.md)) : aucune décision courante ne passe par le réseau. Les actions sensibles, elles, sont décidées par des règles à partir des métadonnées des capabilities : un modèle peut ajouter une confirmation, jamais en retirer.
+6. **Le core, le node et le protocole sont en Rust** ([D-001](../ideation/05-decisions/D-001-stack-rust-gpui.md)). La technologie du client est rouverte (D-006, voir la [synthèse critique](00-synthese-critique.md)). Un modèle de gestes ou de STT disponible seulement en Python est soit exporté (ONNX, exécuté depuis Rust), soit encapsulé dans un worker supervisé derrière le protocole.
 
 ## 3. Décisions à acter
 
@@ -70,8 +74,9 @@ Chaque décision suit le circuit de [`Docs/ideation`](../ideation/README.md) : q
 | D-004 | Politique d'auto-amélioration (C-001 vers une décision) | Le Reflector peut modifier seul skills, tool guidance, prompt et mémoire. Les **guardrails** passent toujours par une revue humaine. Aucune adoption sans la barrière held-out. | Édouard | 1 (design), 3 |
 | D-005 | Vocabulaire de gestes du POC (Q-012) | 3 à 8 gestes, mesurés dans nos conditions | Triomphe | 1 (v0), 2 (mesuré) |
 | D-006 | **Technologie du client** (réouverture partielle de D-001), grammaire des layers et composants autorisés (F-07, F-32) | **Spike comparatif entre GPUI et une webview** (par exemple Tauri : backend Rust, rendu web), sur le même prototype (zone passive, zone active, un composant généré). Critères : temps d'affichage d'un composant généré, latence, mémoire, vitesse de développement, fenêtres transparentes, compatibilité OpenUI. | Responsable du client | 2 |
-| D-007 | STT et TTS en français pour le POC (F-04, F-05) | Choisir sur des **mesures maison** (taux d'erreur par mot, latence au premier mot), pas sur les benchmarks publiés | Responsable de la voix | 2 |
+| D-007 | STT, TTS et détection de fin de tour en français pour le POC (F-04, F-05, F-09) | Choisir sur des **mesures maison** (taux d'erreur par mot, latence au premier mot, fin de tour détectée à temps), pas sur les benchmarks publiés. Candidat pour la fin de tour : Smart Turn v2 ([S-009](../ideation/03-sources/S-009-modeles-system-one.md)) | Responsable de la voix | 2 |
 | D-008 | Modèle frontière et passerelle API (F-18) | Passerelle neutre, pour que le fournisseur reste interchangeable | Lucas & Chedli | 2 |
+| D-009 | Couche de décision System One (F-09, [S-009](../ideation/03-sources/S-009-modeles-system-one.md)) | On retient le patron (cascade calibrée) avec des modèles ouverts exécutés en local. Spike sur les intentions de notre jeu d'évaluation : (a) encodeur français (CamemBERTv2 ou ModernCamemBERT) affiné avec SetFit, (b) petit modèle de décision ouvert (Intern-Decision 0,8B ou 2B) servi par llama.cpp sur `/v1/systemone`, (c) modèle frontière seul, comme référence. Critères : latence sur nos machines, précision, calibration, mémoire, tenue en français. | Chedli & Édouard | 2 |
 
 ## 4. Calendrier : 6 mois, 6 phases, 12 sprints de 2 semaines
 
@@ -90,8 +95,8 @@ Les 6 grandes étapes du plan deviennent des **phases d'environ un mois, de 2 sp
 | Phase | Sprints | Dates | Critère de sortie |
 |---|---|---|---|
 | **1. Fondations** | 1 et 2 | 14/12/2026 → 17/01/2027 | Workspace Rust (protocole, core, node, client) et CI. `jarvis-core` démarre dans Docker. Boucle de réflexion v0 en mode texte. Harness v0 et schéma de journal. Cartographie des gestes v0. |
-| **2. Boucle bout en bout (texte)** | 3 et 4 | 18/01 → 14/02 | Une commande texte déclenche une action réelle via un port, et le journal est complet. Passerelle API. Jeu d'évaluation et baseline. Gestes mesurés dans nos conditions. Décisions D-002 à D-008 tranchées. |
-| **3. Perception branchée** | 5 et 6 | 15/02 → 14/03 | Voix FR et au moins 3 gestes reçus par le core. Le client affiche le passif et l'actif. Plan B souris opérationnel. **Point go/no-go sur les P1.** |
+| **2. Boucle bout en bout (texte)** | 3 et 4 | 18/01 → 14/02 | Une commande texte déclenche une action réelle via un port, et le journal est complet. Passerelle API. Jeu d'évaluation et baseline. Gestes mesurés dans nos conditions. Décisions D-002 à D-009 tranchées. |
+| **3. Perception branchée** | 5 et 6 | 15/02 → 14/03 | Voix FR et au moins 3 gestes reçus par le core. Les décisions courantes passent par System One. Le client affiche le passif et l'actif. Plan B souris opérationnel. **Point go/no-go sur les P1.** |
 | **4. Layers et UI générative** | 7 et 8 | 15/03 → 11/04 | UI générée en streaming dans le layer actif ; promotion et rétrogradation ; confirmation et annulation. **SC-1 et SC-3 passent.** |
 | **5. Intelligence et performance** | 9 et 10 | 12/04 → 09/05 | Reflector v0 avec barrière held-out ; Heartbeat v0 si retenu au go/no-go ; latence mesurée. **SC-2 passe.** **Test comparatif avec clavier et souris réalisé.** |
 | **6. Stabilisation et démo** | 11, 12, puis une semaine de démo | 10/05 → 13/06 | SC-1 à SC-4 passent de façon répétable ; vidéo, rapport de mesures, release finale. |
@@ -117,8 +122,8 @@ Une **phase dure environ un mois** : 2 sprints, soit environ 4 jours de travail 
 | Phase | Étapes | Livrable |
 |---|---|---|
 | **1** | Workspace Cargo (`jarvis-protocol`, `jarvis-core`, `jarvis-node`, `jarvis-client`). `jarvis-protocol` v0 avec les 3 domaines *Session*, *Agent* et *Capability*. **Boucle de réflexion v0** en mode texte : interprétation, plan, outil factice, vérification, réponse. Chaque outil passe par `pre` / `execute` / `post`. | D-002 (avec Lucas), boucle v0 démontrable |
-| **2** | Brancher la boucle sur de vrais ports (*Capability*). Réflexion **conditionnelle**. Écrire dans le journal (D-003). Pile d'annulation v0. | Une commande texte produit une action réelle |
-| **3** | Recevoir les transcriptions et les gestes du node. Exposer l'état des layers au client. | La voix pilote la boucle |
+| **2** | Brancher la boucle sur de vrais ports (*Capability*). Réflexion **conditionnelle**. Écrire dans le journal (D-003). Pile d'annulation v0. Spike **D-009** avec Édouard (côté intégration). | Une commande texte produit une action réelle |
+| **3** | Recevoir les transcriptions et les gestes du node. Exposer l'état des layers au client. **Brancher System One** : routage d'intention, garde des actions sensibles dans `pre-execute`, déclenchement de la réflexion conditionnelle. | La voix pilote la boucle |
 | **4** | Confirmation des actions sensibles via le pipeline gardé. **Fusion déictique** (F-33) avec Triomphe. | SC-3 |
 | **5** | Streaming de bout en bout et réflexion asynchrone. Intégrer le Heartbeat d'Édouard et le harness v+1 (rechargement à chaud). | Budget de latence tenu, ou écarts documentés |
 | **6** | Robustesse face aux erreurs de perception ; stabilisation de la démo. | Démo |
@@ -139,7 +144,7 @@ Une **phase dure environ un mois** : 2 sprints, soit environ 4 jours de travail 
 | Phase | Étapes | Livrable |
 |---|---|---|
 | **1** | Harness en **8 composants** (C-001), sous forme de dossier versionné. **Schéma du journal** (D-003) avec Lucas et Chedli, en y incluant les signaux utilisateur. **Design de l'auto-amélioration** (D-004) : Experience Reflector (S-006), SkillOpt-Sleep (S-002), barrière held-out. | Harness v0, D-003, D-004 proposée |
-| **2** | **Jeu d'évaluation** (SC-1 à SC-3 en texte, avec des variantes, un jeu d'entraînement et un jeu held-out). **Outil de rejeu** qui note une version du harness (`Pass@1`, tokens par tâche, latence). **Baseline.** | Baseline chiffrée sur nos scénarios |
+| **2** | **Jeu d'évaluation** (SC-1 à SC-3 en texte, avec des variantes, un jeu d'entraînement et un jeu held-out). **Outil de rejeu** qui note une version du harness (`Pass@1`, tokens par tâche, latence). **Baseline.** Spike **D-009** avec Chedli : précision et calibration de System One sur les intentions du jeu d'évaluation. | Baseline chiffrée sur nos scénarios |
 | **3** | **Experience Reflector v0** hors ligne : il lit le journal, extrait des leçons et propose un diff sur les composants modifiables. | Premières propositions |
 | **4** | **Barrière held-out** : adoption ou rejet ; versionnage et retour arrière du harness. Ajustement des seuils de confiance des gestes à partir des faux positifs (avec Triomphe). Lecture et design de **Heartbeat Thinking** (S-001, F-08). | Boucle d'amélioration fermée |
 | **5** | **Heartbeat v0** : Thinker en lecture seule pendant l'écoute, **sur un petit modèle local** (sinon, coût en appels API mesuré avant adoption), avec blocage des actions mutantes à 100 %. Mesure de la Final Response Latency par rapport à la baseline. Mémoire de session minimale (F-11). | SC-4 préparé, gain de latence mesuré |
@@ -187,6 +192,7 @@ Pistes de départ, à vérifier : MediaPipe Hands et Gesture Recognizer ; les st
 | Événements gestes conformes au protocole | Triomphe | Chedli | Phase 3 |
 | État des layers exposé par le core | Chedli | responsable du client | Phase 3 |
 | Faux positifs par geste | Triomphe | Édouard | Phases 4 et 5 |
+| Seuils de confiance System One calibrés | Édouard | Chedli | Phase 3 |
 | Harness v+1 validé, Heartbeat v0 | Édouard | Chedli | Phase 5 |
 
 ## 7. Risques et parades
@@ -195,6 +201,8 @@ Pistes de départ, à vérifier : MediaPipe Hands et Gesture Recognizer ; les st
 |---|---|
 | **Personne n'implémente le client ni la voix**, alors que ce sont des P0 | Attribution au prochain point d'avancement |
 | Le client GPUI entre en tension avec l'UI générative (les LLM génèrent du web ; OpenUI est en TypeScript), et GPUI est un framework jeune et peu documenté | Spike comparatif GPUI contre webview en phase 2 (D-006) |
+| Aucun modèle de décision ouvert ne documente le français, et leurs chiffres sont publiés par les éditeurs | Étage réflexe sur un encodeur français ; mesures maison sur nos intentions (D-009) ; le modèle de décision n'est adopté que s'il fait mieux |
+| Le point d'accès `/v1/systemone` de llama.cpp est en pré-release | Version de llama.cpp figée dans l'image Docker ; appel isolé derrière un port, pour changer de serveur sans toucher au core |
 | **Sur-ingénierie** : fédération, QUIC, multi-maisons, synchronisation, au détriment de l'interaction | Séparer « POC » et « vision long terme » dans l'architecture. Tout ce qui ne sert pas SC-1 à SC-4 est reporté. |
 | Latence cumulée (STT, API frontière, réflexion) | Réflexion conditionnelle, streaming, Heartbeat en phase 5, mesure dès la phase 2 |
 | Faux positifs gestuels (*Midas touch*) | Engagement, seuil par geste, confirmation, plan B souris |

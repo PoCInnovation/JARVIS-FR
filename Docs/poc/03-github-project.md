@@ -146,7 +146,8 @@ Capacité : environ **2 jours de travail par personne et par sprint** (environ 1
 | Outil de rejeu et baseline | Édouard | feature | P0 | Harness | L | `Pass@1`, tokens par tâche et latence pour une version donnée du harness ; baseline enregistrée |
 | Banc de test des gestes dans nos conditions et D-005 | Triomphe | research, decision | P0 | Gestes | L | Précision, faux positifs par minute et latence sur nos webcams ; D-005 rédigée |
 | Spike client : GPUI ou webview pour l'UI générative en layers, et D-006 | *à attribuer* | spike, decision | P0 | Client | L | Même prototype dans les deux technologies (zone passive, zone active, un composant généré par le modèle) ; mesures comparées (affichage, latence, mémoire, effort de développement) ; D-006 rédigée |
-| Spike STT/TTS en français sur nos enregistrements, et D-007 | *à attribuer* | spike, decision | P1 | Voix | M | Taux d'erreur par mot et latence au premier mot pour chaque candidat ; D-007 rédigée |
+| Spike STT/TTS en français sur nos enregistrements, et D-007 | *à attribuer* | spike, decision | P1 | Voix | M | Taux d'erreur par mot et latence au premier mot pour chaque candidat ; Smart Turn v2 testé pour la fin de tour ; D-007 rédigée |
+| D-009 et spike System One : encodeur français ou petit modèle de décision | Chedli, Édouard | spike, decision | P0 | Core | M | Jeu d'intentions tiré du jeu d'évaluation ; encodeur français affiné avec SetFit et Intern-Decision (llama.cpp `/v1/systemone`) comparés au modèle frontière seul (latence sur nos machines, précision, calibration, mémoire) ; seuil d'escalade vers le modèle frontière proposé ; D-009 rédigée |
 
 > Les phases 3 à 6 se découpent en issues pendant la planification de chaque sprint, à partir de la [feuille de route par personne](02-plan-poc.md#5-feuille-de-route-par-personne).
 

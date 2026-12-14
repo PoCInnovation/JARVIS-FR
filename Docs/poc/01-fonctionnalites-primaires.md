@@ -16,6 +16,7 @@ Trois idées structurent le POC :
 1. **Noyau + ports pluggables** (F-28). Voix, gestes, souris, clavier, et plus tard des lunettes AR, sont des **contrôleurs interchangeables**. **La voix est le vecteur principal. Les gestes forment un package avec elle, mais sont développés en piste parallèle** (CR, §2.4). Ils ne bloquent pas le core, mais un vocabulaire minimal fait partie de la démo : c'est le différenciateur.
 2. **Une UI générative et adaptative** (F-07). L'interface s'adapte à l'utilisateur et se modifie en langage naturel.
 3. **Une interface en layers** (F-32, proposée). L'information est rangée en deux layers : un **layer passif** (ambiant : alertes, travail de fond) et un **layer actif** (la tâche en cours). Chaque action est attribuée à la modalité (voix ou geste) la plus fiable pour elle.
+4. **Une décision rapide en deux temps.** Un modèle **System One** ([S-009](../ideation/03-sources/S-009-modeles-system-one.md)) tranche les décisions courantes en une seule passe. Le modèle frontière n'intervient que si la confiance est basse, et **Heartbeat Thinking** ([S-001](../ideation/03-sources/S-001-heartbeat-thinking.md)) l'accélère quand il intervient.
 
 ## 2. Principes d'interaction
 
@@ -41,6 +42,7 @@ Priorités :
 |---|---|---|---|---|---|
 | **F-28** | Noyau + ports pluggables | `jarvis-protocol` (3 domaines d'événements *Session*, *Agent*, *Capability*, d'après S-008) ; `jarvis-core` sous Docker, sur un port unique (transport à trancher, D-002) ; `jarvis-node` natif ; `jarvis-client`. **Une seule machine** : pas de fédération. | les trois | P0 | Lucas & Chedli |
 | *socle* | Boucle agent avec réflexion | Première boucle dans `jarvis-core` : interpréter, planifier, agir, vérifier, puis corriger ou demander une précision. La réflexion est **conditionnelle** (échec, faible confiance, action sensible) pour tenir F-06. | core | P0 | Lucas & Chedli |
+| **F-09** | Couche de décision rapide (System One) | Questions typées à réponse calibrée : intention de la commande, action sensible ou non, réflexion nécessaire ou non. Le modèle frontière n'est appelé que sous un seuil de confiance. Modèles ouverts exécutés en local : un encodeur français léger pour les réflexes, un petit modèle de décision pour les états riches (choix en D-009). Les actions sensibles restent décidées par des règles (F-23). | core | P0 | Chedli (intégration), Édouard (évaluation et calibration) |
 | **F-23** | Pipeline gardé, confirmation, annulation | `pre-execute` / `execute` / `post-execute`, confirmation des actions sensibles, pile d'annulation | core | P0 | Chedli & Lucas |
 | **F-18** (partiel) | Cœur décisionnel sur un modèle frontière via API | Passerelle API. STT et TTS restent en local ou en remote. | core | P0 | Lucas & Chedli |
 | **F-24** (partiel) | Journal *append-only* | Événements horodatés, latence de chaque étape, tokens, signaux utilisateur (annulation, refus, reformulation). Les snapshots 24h sont hors POC. | core | P0 | Lucas & Chedli (écriture), Édouard (schéma) |
@@ -69,6 +71,12 @@ On reprend [`metriques-evaluation.md`](../ideation/00-cadrage/metriques-evaluati
 - **Taux de succès bout en bout** (`Pass@1`) et **tokens par tâche**, mesurés sur nos scénarios.
 
 Les cibles chiffrées sans source de ce document (> 95 %, < 2 %, > 90 %) ne sont fixées **qu'après** la baseline.
+
+**Métriques System One à ajouter** (propositions, cibles à fixer après le spike D-009) :
+
+- **Part des décisions prises sans LLM** : c'est le « ratio Local / API frontière » de `metriques-evaluation.md`, appliqué à System One.
+- **Latence par décision** et **mémoire occupée**, mesurées sur nos machines.
+- **Précision sur nos intentions** et **calibration** : une confiance annoncée de 0,9 doit être juste environ 9 fois sur 10.
 
 **Métriques gestes à ajouter** (propositions, cibles à fixer après le banc de test de Triomphe) :
 
