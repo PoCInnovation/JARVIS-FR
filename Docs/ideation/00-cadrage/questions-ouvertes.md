@@ -16,6 +16,8 @@ Liste des questions de recherche à déléguer à **RLEM** via [`01-prompts/`](.
 | `Q-008` | Mémoire & Connecteurs : comment arbitrer entre RMS agent, Memorilla et RAG/graphe pour la rétention, et entre Composio vs connecteurs maison multi-comptes ? | 2. Mémoire & Vie numérique | Moyenne | À formuler | — | — |
 | `Q-009` | Exécution rapide : dans quelle mesure le Code Mode (scripts complets type Pagent) et un agent web spécialisé réduisent-ils la latence et les tokens face au tool-calling/agent-browser classiques ? | 4. Ingénierie & Exécution | Haute | À formuler | — | — |
 | `Q-010` | Résilience : quelles garanties scientifiques pour les snapshots 24h, l'auto-diagnostic et l'auto-réparation/auto-amélioration sur un système à droits admin (piste `S-002` SkillOpt-Sleep) ? | 6. Sécurité & Résilience | Moyenne | En cours (`S-002`) | — | — |
+| `Q-011` | Architecture Core : quel protocole IPC/RPC et quel découpage *Daemons & Workers* (ports pluggables, contrôleurs interchangeables, instance mère, fédération & sync mémoire) en Rust ? *(Pôle Lucas & Chedli)* | 5. Architecture & Core | Haute | En cours ([`architecture-core-ports.md`](./architecture-core-ports.md), [`S-008`](../03-sources/S-008-deepseek-harness.md)) | — | — |
+| `Q-012` | Gestes (*side track*) : quel état de l'art récent et quelles limites pour la reconnaissance de gestes simples temps réel ? *(Pôle Triomphe)* | 1. Manipulation — Gestes | Moyenne | À formuler | — | — |
 
 ## Légende des statuts
 

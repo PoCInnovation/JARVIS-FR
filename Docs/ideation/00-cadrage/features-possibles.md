@@ -13,7 +13,7 @@
 - **F-04 — Sélecteur modulaire de modèle STT** (*Speech-to-Text*, voix $\rightarrow$ texte) : interface simple pour choisir et changer le modèle de reconnaissance vocale (local ou remote), avec annuaire et supervision inspirés de [`S-005` Handy](../03-sources/S-005-handy.md).
 - **F-05 — Sélecteur modulaire de modèle TTS** (*Text-to-Speech*, texte $\rightarrow$ voix) : interface simple pour choisir et donner une voix personnalisée à Jarvis (local ou remote).
 - **F-06 — Interaction vocale faible latence & adaptation du ton** : dialogue fluide avec gestion des interruptions (*barge-in*) et adaptation du ton selon l'urgence/le contexte.
-- **F-07 — Interface visuelle / HUD contextuel en GPUI (Rust)** : affichage temps réel natif GPU (voir [`D-001`](../05-decisions/D-001-stack-rust-gpui.md)).
+- **F-07 — UI Générative & Adaptative en GPUI (Rust)** : interface modifiée en langage naturel (déplacement d'éléments, thèmes, outils visuels générés à la demande) sur rendu natif GPU ([`D-001`](../05-decisions/D-001-stack-rust-gpui.md)), avec piste **Generative UI en streaming** inspirée d'[`S-007` OpenUI](./../03-sources/S-007-openui.md) (~50–67 % de tokens en moins vs JSON).
 
 ## 2. Décision, Proactivité & Temps réel
 
@@ -49,3 +49,10 @@
 - **F-25 — Auto-diagnostic, auto-réparation & auto-amélioration** : détection autonome de pannes/dégradations, restauration ou correction, et amélioration continue encadrée hors-ligne (pistes [`S-002` SkillOpt](../03-sources/S-002-skillopt.md), [`S-003` Songe](../03-sources/S-003-songe.md) sur *idle compute*, et [`S-006` Harness²](../03-sources/S-006-harness2.md)).
 - **F-26 — Compression & réduction de tokens (type RTK customisé)** : intégrer un proxy/compresseur de sorties et de contexte inspiré de **RTK**, adapté aux services et outils de Jarvis pour réduire drastiquement la consommation de tokens.
 - **F-27 — Transparence & exposition des licences dans l'application** : section dédiée dans l'interface GPUI exposant l'ensemble des bibliothèques, modèles et services utilisés ainsi que leurs licences respectives.
+
+## 7. Architecture Noyau, Contrôleurs & Multi-appareils (issu du CR)
+
+- **F-28 — Noyau + Ports pluggables (*Daemons & Workers*) & Plan B souris** : périphériques traités comme contrôleurs interchangeables (voix, clavier, souris, gestes, lunettes AR) ; la souris reprend la main instantanément et peut désactiver automatiquement les gestes.
+- **F-29 — Reconnaissance gestuelle simple (*side track*)** : module parallèle inspiré des standards Meta, formant un package avec la voix sans bloquer le noyau.
+- **F-30 — Instance mère multi-appareils & Fédération 0-token** : instance centrale (ou Cores fédérés entre sites) centralisant la mémoire et accédant directement aux ports d'un autre Core sans réveiller son LLM.
+- **F-31 — Synchronisation granulaire (« Tout » ou à la carte)** : réplication asynchrone du journal *append-only* filtrée par *scopes* (mémoire, registre users, skills, configs, snapshots, alertes locales, secrets) avec mode **« Tout synchroniser »** ou cases à cocher individuelles dans l'UI GPUI.

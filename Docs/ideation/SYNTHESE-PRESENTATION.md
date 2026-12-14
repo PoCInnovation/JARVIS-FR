@@ -36,6 +36,7 @@
 
 ### 2.2 Stack technique & Décisions actées
 
+- **Schéma détaillé Core / Ports / Fédération** : [`architecture-core-ports.md`](./00-cadrage/architecture-core-ports.md) (topologie Rust 3 rôles, QUIC `:7700`, fédération 0-token, sync mémoire *append-only*, user stories).
 - **Langage & UI ([`D-001`](./05-decisions/D-001-stack-rust-gpui.md))** : **100 % Rust** pour le cœur et les services ; interface visuelle en **GPUI**.
 - **Modèles & Inférence** :
   - **Cœur décisionnel principal** : modèle frontière via **API**.
@@ -70,10 +71,16 @@
 | [`S-004`](./03-sources/S-004-desertant-models.md) | **Desert Ant Models** | Catalogue de petits modèles *on-device* spécialisés par tâche (`Face`, `Ear`, `Clear`, `Redact`, etc.). |
 | [`S-005`](./03-sources/S-005-handy.md) | **Handy** (`cjpais/Handy`) | Architecture Rust de référence pour l'annuaire de modèles et la supervision de workers d'inférence. |
 | [`S-006`](./03-sources/S-006-harness2.md) | **Harness²** (Google Research, `arXiv:2610.14224`) | Découpage en 8 composants + *Experience Reflector* hors-ligne retenu ([`C-001`](./04-conclusions/C-001-harness2-usage-jarvis.md)) ; *Propose–Probe–Compose* écarté du temps réel. |
+| [`S-007`](./03-sources/S-007-openui.md) | **OpenUI** (`thesysdev/openui`, MIT) | Langage *OpenUI Lang* pour Generative UI en streaming (-52,8 % à -67,1 % de tokens vs JSON) ; piste à adapter vers GPUI (`F-07`). |
 
 ---
 
 ### 2.5 Évaluation & Prochaines étapes
 
 - **Métriques définies** ([`metriques-evaluation.md`](./00-cadrage/metriques-evaluation.md)) : latence vocale/perception, faux positifs des sentinelles, frugalité tokens & ratio local/API, exactitude mémoire (*Buried Clue*), sûreté (0 action mutante spéculative) et MTTR.
-- **Recherches en attente (RLEM)** : 6 prompts prêts ([`P-001`](./01-prompts/P-001-interface-multimodalite-temps-reel.md) à [`P-006`](./01-prompts/P-006-securite-cloisonnement-resilience.md)) et 10 questions ouvertes ([`questions-ouvertes.md`](./00-cadrage/questions-ouvertes.md)) à traiter et convertir en conclusions (`04-conclusions/`) puis décisions (`05-decisions/`).
+- **Recherches en attente (RLEM)** : 6 prompts prêts ([`P-001`](./01-prompts/P-001-interface-multimodalite-temps-reel.md) à [`P-006`](./01-prompts/P-006-securite-cloisonnement-resilience.md)) et 12 questions ouvertes ([`questions-ouvertes.md`](./00-cadrage/questions-ouvertes.md)) à traiter et convertir en conclusions (`04-conclusions/`) puis décisions (`05-decisions/`).
+- **Répartition d'équipe ([CR de réunion](./00-cadrage/compte_rendu_de_r_union_projet_jarvis_ai.md))** :
+  - **Lucas & Kévin (Chedli)** — Architecture & Core (noyau, ports pluggables, *daemons/workers*, instance mère).
+  - **Édouard** — Intelligence & Mémoire (*Heartbeat thinking*, `Harness²`, mémoire).
+  - **Triomphe** — Manipulation — Gestes (*side track*, état de l'art gestes simples).
+  - **Pierre** — Coordination & Produit (vision hybride OS / UI générative).

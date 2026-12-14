@@ -15,10 +15,10 @@ La majorité des explorations documentaires est déléguée à **RLEM**.
 
 | Dossier | Rôle |
 | :--- | :--- |
-| [`00-cadrage/`](./00-cadrage/vision-initiale.md) | [`vision-initiale.md`](./00-cadrage/vision-initiale.md), [`features-possibles.md`](./00-cadrage/features-possibles.md), [`questions-ouvertes.md`](./00-cadrage/questions-ouvertes.md), [`metriques-evaluation.md`](./00-cadrage/metriques-evaluation.md) |
+| [`00-cadrage/`](./00-cadrage/vision-initiale.md) | [`vision-initiale.md`](./00-cadrage/vision-initiale.md), [`architecture-core-ports.md`](./00-cadrage/architecture-core-ports.md), [`features-possibles.md`](./00-cadrage/features-possibles.md), [`questions-ouvertes.md`](./00-cadrage/questions-ouvertes.md), [`metriques-evaluation.md`](./00-cadrage/metriques-evaluation.md) |
 | [`01-prompts/`](./01-prompts/_template-prompt.md) | Prompts R-C-T-C-F (`P-001` à `P-006`) envoyés à RLEM |
 | [`02-recherches/`](./02-recherches/_template-recherche.md) | Synthèses et résultats bruts retournés par RLEM |
-| [`03-sources/`](./03-sources/_template-papier.md) | Fiches vérifiées : `S-001` à `S-006` et `Memorilla` |
+| [`03-sources/`](./03-sources/_template-papier.md) | Fiches vérifiées : `S-001` à `S-007` et `Memorilla` |
 | [`04-conclusions/`](./04-conclusions/_template-conclusion.md) | Conclusions argumentées (`C-001` Harness²) |
 | [`05-decisions/`](./05-decisions/_template-decision.md) | Décisions actées (`D-001` Stack Rust + GPUI) |
 

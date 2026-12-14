@@ -9,6 +9,13 @@ Créer un **Jarvis** : un assistant personnel intelligent dont le périmètre ex
 
 ## 2. Idées déjà évoquées et orientations initiales
 
+> Alignement d'équipe acté dans [`compte_rendu_de_r_union_projet_jarvis_ai.md`](./compte_rendu_de_r_union_projet_jarvis_ai.md).
+
+- **Accessibilité universelle & zéro friction** : rupture avec le « mythe cinéma » d'Iron Man et les UI figées ; utilisable par tous (novices comme experts), avec continuité bureau $\leftrightarrow$ mobilité.
+- **UI Générative & Adaptative** : l'interface s'adapte à l'utilisateur et se modifie en langage naturel (piste [`S-007` OpenUI](../03-sources/S-007-openui.md) / génération visuelle à la volée).
+- **Architecture « Noyau + Ports pluggables » (*Daemons & Workers*)** : noyau central avec ports ouverts traitant voix, clavier, souris, gestes et lunettes AR comme des **contrôleurs interchangeables**, avec la **souris comme « plan B » transparent** (reprise en main instantanée).
+- **Instance mère multi-appareils** : une instance principale centralisant la mémoire et pilotant plusieurs appareils actifs (complétée par accès réseau LAN + **Tailscale / Headscale** avec tunnel **SSH bidirectionnel** type Orca ou HTTP).
+- **Gestes (*side track*)** : package Voix + Gestes, avec module gestuel développé en piste parallèle (gestes simples, inspiration Meta).
 - **Multimodalité complète & temps réel** : un Jarvis doté de vision (images/vidéo en continu), de parole et d'une gestion temps réel.
 - **Exécution spéculative pendant l'écoute** : permettre à l'agent de raisonner et d'exécuter des outils pendant que l'utilisateur est encore en train de parler (piste scientifique : [`S-001` Heartbeat Thinking](../03-sources/S-001-heartbeat-thinking.md)).
 - **Modularité vocale (STT / TTS)** : interface simple pour choisir et interchanger librement les modèles de **STT** (*Speech-to-Text*, voix utilisateur $\rightarrow$ texte) et de **TTS** (*Text-to-Speech*, texte $\rightarrow$ voix de Jarvis).
