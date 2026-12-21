@@ -1,0 +1,19 @@
+services:
+  jarvis-core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    ports:
+      - "127.0.0.1:${JARVIS_CORE_PORT:-7700}:7700"
+    environment:
+      - JARVIS_CORE_HOST=0.0.0.0
+      - JARVIS_CORE_PORT=7700
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 128m
+    restart: unless-stopped
