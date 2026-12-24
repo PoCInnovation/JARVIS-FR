@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/jarvis-protocol",
+    "crates/jarvis-core",
+    "crates/jarvis-node",
+    "crates/jarvis-client",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+authors = ["PoC Innovation - Jarvis Team"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "deny"

@@ -1,0 +1,14 @@
+/target/
+**/*.rs.bk
+*.pdb
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+.env
+.env.*
+!.env.example
+.butterfly/
+PROGRESS.md

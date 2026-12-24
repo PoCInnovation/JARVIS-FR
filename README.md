@@ -12,11 +12,41 @@
 
 ### Installation
 
-[Explain how to install all of the project's dependencies]
+- Rust stable (édition `2024`, testé avec `1.95.0`) avec `cargo`, `rustfmt` et `clippy`.
+- Docker avec Docker Compose v2 (Linux ou Docker Desktop sous Windows 11).
 
 ### Quickstart
 
-[Explain how to run this project]
+Lancer `jarvis-core` avec Docker sur le port `7700` :
+
+```sh
+docker compose up --build
+```
+
+Vérifier le service :
+
+```sh
+# Linux / macOS
+curl -i http://localhost:7700/health
+```
+
+```powershell
+# Windows 11 (PowerShell)
+Invoke-RestMethod http://localhost:7700/health
+```
+
+Arrêter le conteneur :
+
+```sh
+docker compose down
+```
+
+Compiler et vérifier le workspace Rust en local :
+
+```sh
+cargo build --workspace
+make verify
+```
 
 ### Usage
 
